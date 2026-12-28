@@ -1,0 +1,48 @@
+[
+ {
+  "at": "2026-12-28T17:38:23.575Z",
+  "data": {
+   "slug": "product-template",
+   "title": "Товар",
+   "blocks": [
+    {
+     "_type": "shop_product_detail",
+     "_key": "product-detail",
+     "summary": "Додати в кошик",
+     "values": {
+      "button_label": "Додати в кошик",
+      "back_label": "← До каталогу",
+      "back_url": "/",
+      "payment_note": "",
+      "unavailable_label": "Немає в наявності",
+      "show_gallery": true,
+      "show_description": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "at": "2026-12-28T17:23:54.343Z",
+  "data": {
+   "slug": "product-template",
+   "title": "Товар",
+   "blocks": [
+    {
+     "_type": "shop_product_detail",
+     "_key": "product-detail",
+     "summary": "Додати в кошик",
+     "values": {
+      "button_label": "Додати в кошик",
+      "back_label": "← До каталогу",
+      "back_url": "/shop",
+      "payment_note": "",
+      "unavailable_label": "Немає в наявності",
+      "show_gallery": true,
+      "show_description": true
+     }
+    }
+   ]
+  }
+ }
+]

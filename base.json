@@ -11,7 +11,11 @@
   "orderApiUrl": "https://crm-public.be4huu.workers.dev/api/public/order",
   "crmUrl": "https://crm.be4huu.workers.dev",
   "reading": {},
-  "business": {},
+  "business": {
+   "description": "Робимо сайти й інтернет-магазини для бізнесу разом з адмінкою та CRM. Підключення 100 грн, далі 100 грн на місяць.",
+   "phone": "+380635685378",
+   "email": "business.website.ua@gmail.com"
+  },
   "checkout": {},
   "texts": {
    "home": "Головна",
@@ -2652,7 +2656,7 @@
    "status": "draft",
    "updated": "2026-12-28T17:23:54.343Z",
    "published": null,
-   "deleted": null,
+   "deleted": "2026-12-28T17:37:24.078Z",
    "blocks": [
     {
      "_type": "marketing_text",
@@ -2674,7 +2678,7 @@
    "status": "draft",
    "updated": "2026-12-28T17:23:54.343Z",
    "published": null,
-   "deleted": null,
+   "deleted": "2026-12-28T17:37:25.483Z",
    "blocks": [
     {
      "_type": "marketing_text",
@@ -2693,9 +2697,9 @@
    "id": "START-CONTACT",
    "slug": "contact",
    "title": "Контакти",
-   "status": "draft",
-   "updated": "2026-12-28T17:33:39.000Z",
-   "published": null,
+   "status": "published",
+   "updated": "2026-12-28T17:38:23.574Z",
+   "published": "2026-12-28T17:36:16.934Z",
    "deleted": null,
    "blocks": [
     {
@@ -2706,6 +2710,23 @@
       "headline": "Замовити сайт",
       "subheadline": "Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
       "centered": true
+     }
+    },
+    {
+     "_type": "marketing_form",
+     "_key": "qo04kebu",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_contact",
+     "_key": "07i36m4q",
+     "summary": "",
+     "values": {
+      "options": [
+       {},
+       {}
+      ]
      }
     },
     {
@@ -2725,9 +2746,9 @@
    "id": "START-PRIVACY",
    "slug": "privacy",
    "title": "Політика конфіденційності",
-   "status": "draft",
-   "updated": "2026-12-28T17:33:39.000Z",
-   "published": null,
+   "status": "published",
+   "updated": "2026-12-28T17:36:22.664Z",
+   "published": "2026-12-28T17:36:22.664Z",
    "deleted": null,
    "blocks": [
     {
@@ -2810,7 +2831,7 @@
    "slug": "product-template",
    "title": "Товар",
    "status": "published",
-   "updated": "2026-12-28T17:23:54.343Z",
+   "updated": "2026-12-28T17:38:23.574Z",
    "published": "2026-12-28T17:23:54.343Z",
    "deleted": null,
    "blocks": [
@@ -2821,7 +2842,7 @@
      "values": {
       "button_label": "Додати в кошик",
       "back_label": "← До каталогу",
-      "back_url": "/shop",
+      "back_url": "/",
       "payment_note": "",
       "unavailable_label": "Немає в наявності",
       "show_gallery": true,
@@ -2852,7 +2873,7 @@
    "crmId": "",
    "updated": "2026-12-28T17:23:54.343Z",
    "published": "2026-12-28T17:23:54.343Z",
-   "deleted": null,
+   "deleted": "2026-12-28T17:37:58.660Z",
    "category": "START-C1"
   }
  ],
@@ -2866,7 +2887,7 @@
    "image": null,
    "updated": "2026-12-28T17:23:54.343Z",
    "published": "2026-12-28T17:23:54.343Z",
-   "deleted": null
+   "deleted": "2026-12-28T17:38:00.264Z"
   }
  ],
  "menus": [
@@ -2875,45 +2896,93 @@
    "label": "Верх сайту",
    "items": [
     {
-     "label": "Головна",
-     "url": "/",
-     "type": "page",
+     "label": "Можливості",
+     "url": "/#mozhlyvosti",
+     "type": "custom",
      "classes": ""
     },
     {
-     "label": "Каталог",
-     "url": "/shop",
+     "label": "Ціни",
+     "url": "/#tsiny",
      "type": "custom",
      "classes": ""
+    },
+    {
+     "label": "Запитання",
+     "url": "/#zapytannia",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Демо",
+     "url": "/demo",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Замовити сайт",
+     "url": "/contact",
+     "type": "custom",
+     "classes": "button"
     }
    ]
   },
   {
    "name": "footer_product",
-   "label": "Покупцям",
+   "label": "Сайт",
    "items": [
     {
-     "label": "Каталог",
-     "url": "/shop",
+     "label": "Можливості",
+     "url": "/#mozhlyvosti",
      "type": "custom",
      "classes": ""
     },
     {
-     "label": "Кошик",
-     "url": "/cart",
-     "type": "page",
+     "label": "Як замовити",
+     "url": "/#yak-zamovyty",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Ціни",
+     "url": "/#tsiny",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Запитання",
+     "url": "/#zapytannia",
+     "type": "custom",
      "classes": ""
     }
    ]
   },
   {
    "name": "footer_company",
-   "label": "Категорії",
+   "label": "Демо",
    "items": [
     {
-     "label": "Приклад категорії",
-     "url": "/shop/category/pryklad-katehorii",
-     "type": "collection",
+     "label": "Про демо",
+     "url": "/demo",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Тестовий магазин",
+     "url": "https://bi4huu8.github.io/admin-test/mahazyn/",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Адмінка",
+     "url": "https://bi4huu8.github.io/admin-test/",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "CRM",
+     "url": "https://bi4huu8.github.io/CRM-DEMO/",
+     "type": "custom",
      "classes": ""
     }
    ]
@@ -2921,7 +2990,32 @@
   {
    "name": "footer_support",
    "label": "Контакти",
-   "items": []
+   "items": [
+    {
+     "label": "+380 63 568 53 78",
+     "url": "tel:+380635685378",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "business.website.ua@gmail.com",
+     "url": "mailto:business.website.ua@gmail.com",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Залишити заявку",
+     "url": "/contact",
+     "type": "custom",
+     "classes": ""
+    },
+    {
+     "label": "Політика конфіденційності",
+     "url": "/privacy",
+     "type": "custom",
+     "classes": ""
+    }
+   ]
   }
  ],
  "media": [
@@ -3107,8 +3201,8 @@
   }
  ],
  "theme": {
-  "brandLight": "",
-  "brandDark": "",
+  "brandLight": "#2433d6",
+  "brandDark": "#a3bcfe",
   "radius": "sm",
   "btnStyle": "",
   "btnSecond": "outline",
@@ -3125,26 +3219,26 @@
   "fontSizeBase": 17,
   "glows": false,
   "customCss": "",
-  "bgLight": "",
-  "bgDark": "",
-  "surfaceLight": "",
-  "surfaceDark": "",
-  "sunkenLight": "",
-  "sunkenDark": "",
-  "textLight": "",
-  "textDark": "",
-  "textSecondaryLight": "",
-  "textSecondaryDark": "",
-  "mutedLight": "",
-  "mutedDark": "",
-  "onBrandLight": "",
-  "onBrandDark": "",
-  "accentLight": "",
-  "accentDark": "",
-  "nightLight": "",
-  "nightDark": "",
-  "onNightLight": "",
-  "onNightDark": "",
+  "bgLight": "#f2f5fe",
+  "bgDark": "#090b10",
+  "surfaceLight": "#ffffff",
+  "surfaceDark": "#111419",
+  "sunkenLight": "#ebeef7",
+  "sunkenDark": "#17191f",
+  "textLight": "#0d0f15",
+  "textDark": "#f9fafd",
+  "textSecondaryLight": "#3c4049",
+  "textSecondaryDark": "#c7cad3",
+  "mutedLight": "#626670",
+  "mutedDark": "#9a9ea9",
+  "onBrandLight": "#ffffff",
+  "onBrandDark": "#111419",
+  "accentLight": "#907002",
+  "accentDark": "#e3b842",
+  "nightLight": "#141823",
+  "nightDark": "#1a1f2b",
+  "onNightLight": "#ffffff",
+  "onNightDark": "#ffffff",
   "footerStyle": "panel",
   "enabled": true,
   "fontDisplay": "",

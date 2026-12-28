@@ -1,0 +1,79 @@
+[
+ {
+  "at": "2026-12-28T17:38:23.575Z",
+  "data": {
+   "slug": "contact",
+   "title": "Контакти",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "contact-hero",
+     "summary": "Замовити сайт",
+     "values": {
+      "headline": "Замовити сайт",
+      "subheadline": "Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
+      "centered": true
+     }
+    },
+    {
+     "_type": "marketing_form",
+     "_key": "qo04kebu",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_contact",
+     "_key": "07i36m4q",
+     "summary": "",
+     "values": {
+      "options": [
+       {},
+       {}
+      ]
+     }
+    },
+    {
+     "_type": "marketing_text",
+     "_key": "contact-text",
+     "summary": "",
+     "values": {
+      "headline": "",
+      "body": {
+       "pt": ""
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "at": "2026-12-28T17:33:39.000Z",
+  "data": {
+   "slug": "contact",
+   "title": "Контакти",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "contact-hero",
+     "summary": "Замовити сайт",
+     "values": {
+      "headline": "Замовити сайт",
+      "subheadline": "Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
+      "centered": true
+     }
+    },
+    {
+     "_type": "marketing_text",
+     "_key": "contact-text",
+     "summary": "",
+     "values": {
+      "headline": "",
+      "body": {
+       "pt": ""
+      }
+     }
+    }
+   ]
+  }
+ }
+]

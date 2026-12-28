@@ -2698,7 +2698,7 @@
    "slug": "contact",
    "title": "Контакти",
    "status": "published",
-   "updated": "2026-12-28T17:38:23.574Z",
+   "updated": "2026-12-28T17:39:07.000Z",
    "published": "2026-12-28T17:36:16.934Z",
    "deleted": null,
    "blocks": [
@@ -2708,35 +2708,56 @@
      "summary": "Замовити сайт",
      "values": {
       "headline": "Замовити сайт",
-      "subheadline": "Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
+      "subheadline": "Підключення 100 грн, далі 100 грн на місяць. Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
       "centered": true
      }
     },
     {
      "_type": "marketing_form",
      "_key": "qo04kebu",
-     "summary": "",
-     "values": {}
+     "summary": "Заявка",
+     "values": {
+      "headline": "Заявка",
+      "subheadline": "Що продаєте чи робите, який сайт уявляєте, чи є вже домен.",
+      "submit_label": "Надіслати заявку",
+      "success_message": "Дякуємо! Заявку отримано, скоро зв'яжемося з вами.",
+      "show_phone": true,
+      "show_email": true,
+      "anchor_id": "zaiavka"
+     }
     },
     {
      "_type": "marketing_contact",
      "_key": "07i36m4q",
-     "summary": "",
+     "summary": "Або напряму.",
      "values": {
       "options": [
-       {},
-       {}
-      ]
+       {
+        "icon": "phone",
+        "title": "Телефон",
+        "description": "Подзвоніть, якщо зручніше розповісти голосом.",
+        "link_label": "+380 63 568 53 78",
+        "link_url": "tel:+380635685378"
+       },
+       {
+        "icon": "email",
+        "title": "Пошта",
+        "description": "Можна додати фото, список товарів або приклади сайтів.",
+        "link_label": "business.website.ua@gmail.com",
+        "link_url": "mailto:business.website.ua@gmail.com"
+       }
+      ],
+      "headline": "Або напряму."
      }
     },
     {
      "_type": "marketing_text",
      "_key": "contact-text",
-     "summary": "",
+     "summary": "Що буде після заявки",
      "values": {
-      "headline": "",
+      "headline": "Що буде після заявки",
       "body": {
-       "pt": ""
+       "pt": "Уточнимо, які сторінки й товари потрібні, та назвемо ціну. Заявка ні до чого не зобов'язує."
       }
      }
     }

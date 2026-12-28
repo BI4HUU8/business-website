@@ -300,6 +300,8 @@ h2 { text-align: center; }
 .footer__wordmark { font-size: 8.4vw; }
 /* Пошта в підвалі не рветься на два рядки */
 .footer__link[href^="mailto:"] { white-space: nowrap; }
+/* Та сама кнопка в мобільному меню: під дотиком лишається синьою */
+.nav__panel a.btn:hover { background: var(--color-brand-strong); color: var(--color-on-brand); }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", () => {

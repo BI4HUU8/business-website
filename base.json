@@ -2376,16 +2376,19 @@
    ],
    "crmId": "demo",
    "created": "2026-12-28T17:31:40.202Z",
-   "updated": "2026-12-28T17:33:39.000Z",
+   "updated": "2026-12-28T17:43:23.000Z",
    "published": "2026-12-28T17:31:40.202Z",
-   "deleted": null
+   "deleted": null,
+   "seo": {
+    "description": "Тестовий магазин, адмінка й CRM відкриті для всіх: без входу, з вигаданими даними. Спробуйте, як працює ваш майбутній сайт."
+   }
   },
   {
    "id": "START-HOME",
    "slug": "home",
    "title": "Головна",
    "status": "published",
-   "updated": "2026-12-28T17:33:39.000Z",
+   "updated": "2026-12-28T17:43:23.000Z",
    "published": "2026-12-28T17:23:54.343Z",
    "deleted": null,
    "blocks": [
@@ -2647,7 +2650,11 @@
       "secondary_cta_url": "tel:+380635685378"
      }
     }
-   ]
+   ],
+   "seo": {
+    "title": "Business Website — сайт або магазин з адмінкою й CRM",
+    "description": "Зробимо сайт або інтернет-магазин під вашу справу. Адмінка й CRM у комплекті. Підключення 100 грн, далі 100 грн на місяць. Можна спершу спробувати демо."
+   }
   },
   {
    "id": "START-ABOUT",
@@ -2698,7 +2705,7 @@
    "slug": "contact",
    "title": "Контакти",
    "status": "published",
-   "updated": "2026-12-28T17:39:07.000Z",
+   "updated": "2026-12-28T17:43:23.000Z",
    "published": "2026-12-28T17:36:16.934Z",
    "deleted": null,
    "blocks": [
@@ -2715,9 +2722,9 @@
     {
      "_type": "marketing_form",
      "_key": "qo04kebu",
-     "summary": "Заявка",
+     "summary": "Заявка.",
      "values": {
-      "headline": "Заявка",
+      "headline": "Заявка.",
       "subheadline": "Що продаєте чи робите, який сайт уявляєте, чи є вже домен.",
       "submit_label": "Надіслати заявку",
       "success_message": "Дякуємо! Заявку отримано, скоро зв'яжемося з вами.",
@@ -2761,7 +2768,10 @@
       }
      }
     }
-   ]
+   ],
+   "seo": {
+    "description": "Залиште заявку на сайт або магазин з адмінкою й CRM. Підключення 100 грн, далі 100 грн на місяць. Телефон: +380 63 568 53 78."
+   }
   },
   {
    "id": "START-PRIVACY",
@@ -2944,7 +2954,7 @@
      "label": "Замовити сайт",
      "url": "/contact",
      "type": "custom",
-     "classes": "button"
+     "classes": "btn btn--sm"
     }
    ]
   },
@@ -3239,7 +3249,7 @@
   "fontBody": "",
   "fontSizeBase": 17,
   "glows": false,
-  "customCss": "",
+  "customCss": "/* Шрифт Unbounded широкий: головний заголовок трохи менший */\n.hero-title { font-size: clamp(32px, 5.4vw, 76px); max-width: 18ch; }\n/* Заголовок поруч із текстом стоїть ліворуч, як і сам текст */\n.hero:not(.hero--center) .hero-title { margin-inline: 0; text-align: left; }\n.split h2, .cover h2 { text-align: left; }\n/* Кнопка «Замовити сайт» у шапці */\n.nav__links { align-items: center; }\n.nav__links a.btn { min-height: 40px; padding: 8px 18px; color: var(--color-on-brand); }\n.nav__links a.btn:hover { color: var(--color-on-brand); }\n/* Заклик унизу сторінки: кобальт і жовте коло, як на ілюстраціях */\n.cover.bg-dark { --color-night: #2433d6; background: #2433d6; }\n.cover.bg-dark::before { background: none; }\n.cover.bg-dark::after { content: \"\"; position: absolute; z-index: -1; right: -6%; bottom: -45%; width: min(48vw, 620px); aspect-ratio: 1; border-radius: 50%; background: #facc15; }\n@media (max-width: 960px) { .cover.bg-dark::after { bottom: auto; top: -22%; right: -18%; width: 64vw; } }\n/* Назва внизу підвалу вміщується цілком */\n.footer__wordmark { font-size: 8.4vw; }\n/* Пошта в підвалі не рветься на два рядки */\n.footer__link[href^=\"mailto:\"] { white-space: nowrap; }\n",
   "bgLight": "#f2f5fe",
   "bgDark": "#090b10",
   "surfaceLight": "#ffffff",

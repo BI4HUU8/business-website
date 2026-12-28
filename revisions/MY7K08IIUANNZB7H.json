@@ -1,0 +1,36 @@
+[
+ {
+  "at": "2026-12-28T17:31:51.914Z",
+  "data": {
+   "slug": "demo",
+   "title": "Демо",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "0bqh4115",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cards",
+     "_key": "h0ax9ybh",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_steps",
+     "_key": "qjh16wte",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cta",
+     "_key": "ivgl7ukh",
+     "summary": "",
+     "values": {}
+    }
+   ],
+   "crmId": "demo"
+  }
+ }
+]

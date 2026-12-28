@@ -1,0 +1,112 @@
+[
+ {
+  "at": "2026-12-28T17:31:51.914Z",
+  "data": {
+   "slug": "home",
+   "title": "Головна",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "hero",
+     "summary": "Business Website",
+     "values": {
+      "headline": "Business Website",
+      "subheadline": "Сайт, адмінка і CRM для вашого бізнесу",
+      "primary_cta_label": "До каталогу",
+      "primary_cta_url": "/shop",
+      "centered": true
+     }
+    },
+    {
+     "_type": "marketing_cards",
+     "_key": "56uezqjr",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_split",
+     "_key": "gpgxcer1",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_split",
+     "_key": "yd1mkndd",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_features",
+     "_key": "sh0165q1",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_steps",
+     "_key": "l7i55wej",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_pricing",
+     "_key": "ajgomora",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_faq",
+     "_key": "kgvn5wup",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cta",
+     "_key": "m066ukh8",
+     "summary": "",
+     "values": {}
+    }
+   ]
+  }
+ },
+ {
+  "at": "2026-12-28T17:23:54.343Z",
+  "data": {
+   "slug": "home",
+   "title": "Головна",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "hero",
+     "summary": "Business Website",
+     "values": {
+      "headline": "Business Website",
+      "subheadline": "Сайт, адмінка і CRM для вашого бізнесу",
+      "primary_cta_label": "До каталогу",
+      "primary_cta_url": "/shop",
+      "centered": true
+     }
+    },
+    {
+     "_type": "shop_categories",
+     "_key": "categories",
+     "summary": "Категорії",
+     "values": {
+      "headline": "Категорії",
+      "subheadline": ""
+     }
+    },
+    {
+     "_type": "shop_products",
+     "_key": "products",
+     "summary": "Товари",
+     "values": {
+      "headline": "Товари",
+      "subheadline": "",
+      "category_slug": "",
+      "limit": 24
+     }
+    }
+   ]
+  }
+ }
+]

@@ -2277,11 +2277,48 @@
  ],
  "pages": [
   {
+   "id": "MY7K08IIUANNZB7H",
+   "slug": "demo",
+   "title": "Демо",
+   "status": "published",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "0bqh4115",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cards",
+     "_key": "h0ax9ybh",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_steps",
+     "_key": "qjh16wte",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cta",
+     "_key": "ivgl7ukh",
+     "summary": "",
+     "values": {}
+    }
+   ],
+   "crmId": "demo",
+   "created": "2026-12-28T17:31:40.202Z",
+   "updated": "2026-12-28T17:31:40.202Z",
+   "published": "2026-12-28T17:31:40.202Z",
+   "deleted": null
+  },
+  {
    "id": "START-HOME",
    "slug": "home",
    "title": "Головна",
    "status": "published",
-   "updated": "2026-12-28T17:23:54.343Z",
+   "updated": "2026-12-28T17:31:51.913Z",
    "published": "2026-12-28T17:23:54.343Z",
    "deleted": null,
    "blocks": [
@@ -2298,24 +2335,52 @@
      }
     },
     {
-     "_type": "shop_categories",
-     "_key": "categories",
-     "summary": "Категорії",
-     "values": {
-      "headline": "Категорії",
-      "subheadline": ""
-     }
+     "_type": "marketing_cards",
+     "_key": "56uezqjr",
+     "summary": "",
+     "values": {}
     },
     {
-     "_type": "shop_products",
-     "_key": "products",
-     "summary": "Товари",
-     "values": {
-      "headline": "Товари",
-      "subheadline": "",
-      "category_slug": "",
-      "limit": 24
-     }
+     "_type": "marketing_split",
+     "_key": "gpgxcer1",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_split",
+     "_key": "yd1mkndd",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_features",
+     "_key": "sh0165q1",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_steps",
+     "_key": "l7i55wej",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_pricing",
+     "_key": "ajgomora",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_faq",
+     "_key": "kgvn5wup",
+     "summary": "",
+     "values": {}
+    },
+    {
+     "_type": "marketing_cta",
+     "_key": "m066ukh8",
+     "summary": "",
+     "values": {}
     }
    ]
   },
@@ -2598,7 +2663,188 @@
    "items": []
   }
  ],
- "media": [],
+ "media": [
+  {
+   "id": "MY7JYS6SQP6UT8GI",
+   "filename": "redaktor-storinky.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/redaktor-storinky.webp",
+   "mime": "image/webp",
+   "size": 63068,
+   "width": 1600,
+   "height": 2000,
+   "original": {
+    "width": 1600,
+    "height": 2000,
+    "size": 281223
+   },
+   "sizes": {
+    "md": {
+     "src": "media/redaktor-storinky-800.webp",
+     "width": 640,
+     "height": 800,
+     "size": 20700
+    },
+    "sm": {
+     "src": "media/redaktor-storinky-300.webp",
+     "width": 240,
+     "height": 300,
+     "size": 6162
+    }
+   }
+  },
+  {
+   "id": "MY7JYS6SPHN40J59",
+   "filename": "kartka-zamovlennia.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/kartka-zamovlennia.webp",
+   "mime": "image/webp",
+   "size": 79616,
+   "width": 1600,
+   "height": 2000,
+   "original": {
+    "width": 1600,
+    "height": 2000,
+    "size": 298909
+   },
+   "sizes": {
+    "md": {
+     "src": "media/kartka-zamovlennia-800.webp",
+     "width": 640,
+     "height": 800,
+     "size": 25146
+    },
+    "sm": {
+     "src": "media/kartka-zamovlennia-300.webp",
+     "width": 240,
+     "height": 300,
+     "size": 6552
+    }
+   }
+  },
+  {
+   "id": "MY7JYS6SE35JNKMQ",
+   "filename": "crm-zamovlennia.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/crm-zamovlennia.webp",
+   "mime": "image/webp",
+   "size": 61580,
+   "width": 1600,
+   "height": 1000,
+   "original": {
+    "width": 1600,
+    "height": 1000,
+    "size": 175399
+   },
+   "sizes": {
+    "md": {
+     "src": "media/crm-zamovlennia-800.webp",
+     "width": 800,
+     "height": 500,
+     "size": 24330
+    },
+    "sm": {
+     "src": "media/crm-zamovlennia-300.webp",
+     "width": 300,
+     "height": 188,
+     "size": 6138
+    }
+   }
+  },
+  {
+   "id": "MY7JYS6SXSGUAK4H",
+   "filename": "adminka.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/adminka.webp",
+   "mime": "image/webp",
+   "size": 74634,
+   "width": 1600,
+   "height": 1000,
+   "original": {
+    "width": 1600,
+    "height": 1000,
+    "size": 231636
+   },
+   "sizes": {
+    "md": {
+     "src": "media/adminka-800.webp",
+     "width": 800,
+     "height": 500,
+     "size": 29428
+    },
+    "sm": {
+     "src": "media/adminka-300.webp",
+     "width": 300,
+     "height": 188,
+     "size": 6552
+    }
+   }
+  },
+  {
+   "id": "MY7JYS6SADBNJRPT",
+   "filename": "sait.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/sait.webp",
+   "mime": "image/webp",
+   "size": 33516,
+   "width": 1600,
+   "height": 1000,
+   "original": {
+    "width": 1600,
+    "height": 1000,
+    "size": 126516
+   },
+   "sizes": {
+    "md": {
+     "src": "media/sait-800.webp",
+     "width": 800,
+     "height": 500,
+     "size": 13774
+    },
+    "sm": {
+     "src": "media/sait-300.webp",
+     "width": 300,
+     "height": 188,
+     "size": 3972
+    }
+   }
+  },
+  {
+   "id": "MY7JYS6SY1IVI2IF",
+   "filename": "sait-adminka-crm.png",
+   "alt": "",
+   "created": "2026-12-28T17:30:08.308Z",
+   "src": "media/sait-adminka-crm.webp",
+   "mime": "image/webp",
+   "size": 98824,
+   "width": 2400,
+   "height": 1028,
+   "original": {
+    "width": 2400,
+    "height": 1028,
+    "size": 326185
+   },
+   "sizes": {
+    "md": {
+     "src": "media/sait-adminka-crm-800.webp",
+     "width": 800,
+     "height": 343,
+     "size": 21902
+    },
+    "sm": {
+     "src": "media/sait-adminka-crm-300.webp",
+     "width": 300,
+     "height": 129,
+     "size": 5732
+    }
+   }
+  }
+ ],
  "theme": {
   "brandLight": "",
   "brandDark": "",

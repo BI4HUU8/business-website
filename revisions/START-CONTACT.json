@@ -1,5 +1,76 @@
 [
  {
+  "at": "2026-12-29T20:00:36.433Z",
+  "data": {
+   "slug": "contact",
+   "title": "Контакти",
+   "blocks": [
+    {
+     "_type": "marketing_hero",
+     "_key": "contact-hero",
+     "summary": "Замовити сайт",
+     "values": {
+      "headline": "Замовити сайт",
+      "subheadline": "",
+      "centered": true
+     }
+    },
+    {
+     "_type": "marketing_form",
+     "_key": "qo04kebu",
+     "summary": "Заявка.",
+     "values": {
+      "headline": "Заявка.",
+      "subheadline": "Що продаєте чи робите, який сайт уявляєте, чи є вже домен.",
+      "submit_label": "Надіслати заявку",
+      "success_message": "Дякуємо! Заявку отримано, скоро зв'яжемося з вами.",
+      "show_phone": true,
+      "show_email": true,
+      "anchor_id": "zaiavka"
+     }
+    },
+    {
+     "_type": "marketing_contact",
+     "_key": "07i36m4q",
+     "summary": "Або напряму.",
+     "values": {
+      "options": [
+       {
+        "icon": "phone",
+        "title": "Телефон",
+        "description": "Подзвоніть, якщо зручніше розповісти голосом.",
+        "link_label": "+380 63 568 53 78",
+        "link_url": "tel:+380635685378"
+       },
+       {
+        "icon": "email",
+        "title": "Пошта",
+        "description": "Можна додати фото, список товарів або приклади сайтів.",
+        "link_label": "business.website.ua@gmail.com",
+        "link_url": "mailto:business.website.ua@gmail.com"
+       }
+      ],
+      "headline": "Або напряму."
+     }
+    },
+    {
+     "_type": "marketing_text",
+     "_key": "contact-text",
+     "summary": "Що буде після заявки",
+     "values": {
+      "headline": "Що буде після заявки",
+      "body": {
+       "pt": "Уточнимо, які сторінки й товари потрібні, та назвемо ціну. Заявка ні до чого не зобов'язує."
+      }
+     }
+    }
+   ],
+   "seo": {
+    "description": "Залиште заявку на сайт або магазин з адмінкою й CRM. Підключення 100 грн, далі 100 грн на місяць. Телефон: +380 63 568 53 78."
+   }
+  }
+ },
+ {
   "at": "2026-12-28T17:38:23.575Z",
   "data": {
    "slug": "contact",

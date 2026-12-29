@@ -2821,7 +2821,7 @@
    "slug": "contact",
    "title": "Контакти",
    "status": "published",
-   "updated": "2026-12-28T17:43:23.000Z",
+   "updated": "2026-12-29T20:00:36.432Z",
    "published": "2026-12-28T17:36:16.934Z",
    "deleted": null,
    "blocks": [
@@ -2831,7 +2831,7 @@
      "summary": "Замовити сайт",
      "values": {
       "headline": "Замовити сайт",
-      "subheadline": "Підключення 100 грн, далі 100 грн на місяць. Напишіть кілька слів про свою справу, і ми з вами зв'яжемося.",
+      "subheadline": "",
       "centered": true
      }
     },

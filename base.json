@@ -2388,7 +2388,7 @@
    "slug": "home",
    "title": "Головна",
    "status": "published",
-   "updated": "2026-12-29T14:27:29.667Z",
+   "updated": "2026-12-29T14:28:04.000Z",
    "published": "2026-12-28T17:23:54.343Z",
    "deleted": null,
    "blocks": [
@@ -2561,8 +2561,44 @@
     {
      "_type": "marketing_features",
      "_key": "fu7cphj2",
-     "summary": "",
-     "values": {}
+     "summary": "Працює на Cloudflare.",
+     "values": {
+      "anchor_id": "cloudflare",
+      "headline": "Працює на Cloudflare.",
+      "subheadline": "На цій мережі розміщуємо сайт, CRM і прийом замовлень.",
+      "features": [
+       {
+        "icon": "gauge",
+        "title": "Швидке відкриття",
+        "description": "Сторінка завантажується з найближчого сервера. Мережа охоплює понад 300 міст, серед них Київ."
+       },
+       {
+        "icon": "lock",
+        "title": "Захищене з'єднання",
+        "description": "SSL-сертифікат безкоштовний, тож адреса сайту починається з https."
+       },
+       {
+        "icon": "shield",
+        "title": "Захист від атак",
+        "description": "Cloudflare відсіює атаки, якими намагаються перевантажити сайт."
+       },
+       {
+        "icon": "cloud",
+        "title": "Хостинг без доплати",
+        "description": "Він уже входить у 100 грн на місяць."
+       },
+       {
+        "icon": "globe",
+        "title": "Домени без націнки",
+        "description": "Cloudflare продає домени за ціною реєстру й нічого не додає зверху."
+       },
+       {
+        "icon": "users",
+        "title": "Ваші дані приховані",
+        "description": "Для доменів, куплених у Cloudflare, контакти власника не показуються у відкритій базі."
+       }
+      ]
+     }
     },
     {
      "_type": "marketing_pricing",
@@ -2611,8 +2647,76 @@
     {
      "_type": "marketing_comparison",
      "_key": "9zehx1fs",
-     "summary": "",
-     "values": {}
+     "summary": "Популярні домени.",
+     "values": {
+      "anchor_id": "domeny",
+      "headline": "Популярні домени.",
+      "subheadline": "Ціни за рік, орієнтовні. Домен оплачується окремо від сайту.",
+      "left_label": "Ціна за рік",
+      "right_label": "Де купити",
+      "rows": [
+       {
+        "label": ".site",
+        "left": "$5",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".store",
+        "left": "$5",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".online",
+        "left": "$5",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".app",
+        "left": "$8.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".fans",
+        "left": "$8.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".tech",
+        "left": "$10",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".com",
+        "left": "$11.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".vip",
+        "left": "$15.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".luxe",
+        "left": "$15.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".markets",
+        "left": "$15.20",
+        "right": "Cloudflare"
+       },
+       {
+        "label": ".com.ua",
+        "left": "399–560 грн",
+        "right": "x-host.ua"
+       },
+       {
+        "label": ".ua",
+        "left": "1 899–2 499 грн",
+        "right": "REDO.UA, потрібна торгова марка"
+       }
+      ]
+     }
     },
     {
      "_type": "marketing_faq",
@@ -2628,7 +2732,7 @@
        },
        {
         "question": "Скільки коштує власна адреса сайту?",
-        "answer": "Домен оплачується окремо, раз на рік. Орієнтовно: .site, .store або .online — близько $5, .com — близько $11, .com.ua — 350–500 грн. Почати можна й без домену, на безкоштовній адресі."
+        "answer": "Домен оплачується окремо, раз на рік. Орієнтовно: .site, .store або .online — близько $5, .com — близько $11, .com.ua — 399–560 грн. Почати можна й без домену, на безкоштовній адресі."
        },
        {
         "question": "Мені не потрібен магазин, лише сайт. Так можна?",

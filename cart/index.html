@@ -139,6 +139,7 @@ h2 { text-align: center; }
 .site-footer.footer--night .footer__heading { color: var(--color-on-night); }
 .site-footer.footer--night .footer__link { color: color-mix(in srgb, var(--color-on-night) 82%, transparent); }
 .site-footer.footer--night .footer__link:hover { color: var(--color-on-night); }
+.site-footer.footer--night .footer__social a { color: var(--color-on-night); background: #ffffff14; }
 .site-footer.footer--night .theme-switcher { background: #ffffff14; }
 .site-footer.footer--night .theme-btn { color: var(--color-on-night-muted); }
 .site-footer.footer--night .theme-btn:hover, .site-footer.footer--night .theme-btn[aria-pressed=true] { color: var(--color-on-night); }
@@ -153,6 +154,10 @@ h2 { text-align: center; }
 .footer__links { gap: 10px; display: grid; }
 .footer__link { color: var(--color-text-secondary); overflow-wrap: anywhere; transition: color var(--transition-fast); font-size: 12.32px; }
 .footer__link:hover { color: var(--color-text); }
+.footer__social { flex-wrap: wrap; gap: 8px; margin-top: 18px; display: flex; }
+.footer__social a { border-radius: var(--radius-full); background: var(--color-sunken); width: 38px; height: 38px; color: var(--color-text-secondary); transition: background-color var(--transition-fast), color var(--transition-fast); place-items: center; display: grid; }
+.footer__social a:hover { background: var(--color-brand); color: var(--color-on-brand); }
+.footer__social svg { width: 20px; height: 20px; }
 .footer__legal { color: var(--color-muted); flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 72px; font-size: 11.47px; display: flex; }
 .footer__wordmark { font-family: var(--font-display); font-size: min(clamp(128px, 27vw, 440px), 250vw / var(--wordmark-length,6)); letter-spacing: -.045em; text-align: center; white-space: nowrap; color: #0000; background: linear-gradient(180deg, color-mix(in srgb, var(--color-text) 9%, transparent), color-mix(in srgb, var(--color-text) 2%, transparent) 75%); -webkit-user-select: none; user-select: none; pointer-events: none; -webkit-background-clip: text; background-clip: text; margin-top: 40px; margin-bottom: -.2em; line-height: .8; }
 @media (width<=960px) {
@@ -510,6 +515,10 @@ if (usual) usual.checked = true;
 if (pays.length) pays[0].closest("fieldset").hidden = pays.every((r) => r.closest("label").hidden);
 syncDelivery();
 };
+const waySel = form?.elements.messenger, wayLogin = () => !!waySel && "login" in (waySel.selectedOptions[0]?.dataset || {});
+const syncWay = () => { if (waySel) form.elements.messengerContact.closest("label").hidden = !wayLogin(); };
+waySel?.addEventListener("change", syncWay);
+syncWay();
 S.render = () => { renderCart(); syncForm(); };
 dset?.addEventListener("change", (e) => {
 if (e.target.name !== "delivery") return;
@@ -544,6 +553,12 @@ const words = name.split(/\s+/), rest = words.filter((w) => w.toLowerCase() !== 
 const payload = { name: surname ? firstName + " " + surname : name, phone }, notes = [], sep = L.orderFields !== "0";
 if (surname) Object.assign(payload, { firstName, lastName: surname });
 if (email) payload.email = email;
+const way = String(fd.get("messenger") || ""), login = wayLogin() ? String(fd.get("messengerContact") || "").trim() : "";
+if (way) {
+payload.messenger = way;
+if (login) payload.messengerContact = login;
+notes.push("Зв'язок: " + way + (login ? " (" + login + ")" : ""));
+}
 const stop = (msg, field) => { st.textContent = msg; btn.disabled = false; form.elements[field].focus(); };
 if (!(name && surname)) return stop("Вкажіть ім'я та прізвище.", name ? "surname" : "name");
 if (npType() && !np.fail && !np.city) return stop("Оберіть місто зі списку Нової Пошти.", "city");
@@ -648,6 +663,7 @@ box.append(p, row, note);
 done.after(box);
 }
 form.reset();
+syncWay();
 np.city = null;
 np.ref = {};
 st.textContent = "";
@@ -688,6 +704,8 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <label>Прізвище<input name="surname" required autocomplete="family-name"></label>
 <label>Телефон<input name="phone" type="tel" required minlength="10" autocomplete="tel" placeholder="+380501234567"></label>
 <label><span>Email <span class="cart__optional">(необов&#39;язково)</span></span><input name="email" type="email" autocomplete="email"></label>
+<label><span>Зручний спосіб зв'язку <span class="cart__optional">(необов'язково)</span></span><select name="messenger"><option value="">—</option><option>Дзвінок</option><option data-login>Telegram</option><option>Viber</option><option>WhatsApp</option><option data-login>Instagram</option></select></label>
+<label hidden><span>Ваш логін <span class="cart__optional">(необов'язково)</span></span><input name="messengerContact" maxlength="100" autocomplete="off" placeholder="@login"></label>
 <label><span>Примітка до замовлення <span class="cart__optional">(необов&#39;язково)</span></span><textarea name="comment" maxlength="500" rows="3" placeholder="Колір, принт чи інше побажання"></textarea></label>
 <div class="cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 
@@ -697,7 +715,7 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 </form></div></section>
 </main>
 <footer class="site-footer footer--night"><div class="wrap">
-<div class="footer__grid"><div class="footer__brand"><a class="footer__logo" href="../">Business Website</a><p class="footer__tagline">Сайт, адмінка і CRM для вашого бізнесу</p></div>
+<div class="footer__grid"><div class="footer__brand"><a class="footer__logo" href="../">Business Website</a><p class="footer__tagline">Сайт, адмінка і CRM для вашого бізнесу</p><div class="footer__social"><a href="https://t.me/bussiness_website_ua_bot" aria-label="Telegram" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 13-10"/></svg></a><a href="https://www.instagram.com/business_website_ua/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></div></div>
 <div><h2 class="footer__heading">Сайт</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="../#mozhlyvosti">Можливості</a></li><li><a class="footer__link" href="../#yak-zamovyty">Як замовити</a></li><li><a class="footer__link" href="../#tsiny">Ціни</a></li><li><a class="footer__link" href="../#zapytannia">Запитання</a></li></ul></div>
 <div><h2 class="footer__heading">Демо</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="../demo/">Про демо</a></li><li><a class="footer__link" href="https://bi4huu8.github.io/admin-test/mahazyn/" target="_blank" rel="noopener">Тестовий магазин</a></li><li><a class="footer__link" href="https://bi4huu8.github.io/admin-test/" target="_blank" rel="noopener">Адмінка</a></li><li><a class="footer__link" href="https://bi4huu8.github.io/CRM-DEMO/" target="_blank" rel="noopener">CRM</a></li></ul></div>
 <div><h2 class="footer__heading">Контакти</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="tel:+380635685378">+380 63 568 53 78</a></li><li><a class="footer__link" href="mailto:business.website.ua@gmail.com">business.website.ua@gmail.com</a></li><li><a class="footer__link" href="../contact/">Залишити заявку</a></li><li><a class="footer__link" href="../privacy/">Політика конфіденційності</a></li></ul></div></div>

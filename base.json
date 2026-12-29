@@ -2388,7 +2388,7 @@
    "slug": "home",
    "title": "Головна",
    "status": "published",
-   "updated": "2026-12-28T17:43:23.000Z",
+   "updated": "2026-12-29T14:27:29.667Z",
    "published": "2026-12-28T17:23:54.343Z",
    "deleted": null,
    "blocks": [
@@ -2559,6 +2559,12 @@
      }
     },
     {
+     "_type": "marketing_features",
+     "_key": "fu7cphj2",
+     "summary": "",
+     "values": {}
+    },
+    {
      "_type": "marketing_pricing",
      "_key": "ajgomora",
      "summary": "Ціни",
@@ -2601,6 +2607,12 @@
        }
       ]
      }
+    },
+    {
+     "_type": "marketing_comparison",
+     "_key": "9zehx1fs",
+     "summary": "",
+     "values": {}
     },
     {
      "_type": "marketing_faq",

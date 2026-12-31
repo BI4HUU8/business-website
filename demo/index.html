@@ -412,6 +412,9 @@ h2 { text-align: center; }
 .footer__links { row-gap: 0; }
 .theme-btn { height: 40px; }
 }
+.to-top { position: fixed; z-index: 39; inset-inline-end: 16px; inset-block-end: calc(16px + var(--dock, 0px) + var(--bar, 0px)); display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 999px; background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-border-strong); font-size: 20px; cursor: pointer; }
+.to-top[hidden] { display: none; }
+.to-top:hover { background: var(--color-sunken); }
 }
 :root {
   --color-bg: light-dark(#f2f5fe, #090b10);
@@ -487,7 +490,7 @@ h2 { text-align: center; }
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 const S = { $$: (s, r = document) => [...r.querySelectorAll(s)], root: document.documentElement };
-(function theme({ $$, root }) {
+[function theme({ $$, root }) {
 const applyTheme = (t) => {
 root.classList.remove("light", "dark");
 if (t === "light" || t === "dark") root.classList.add(t);
@@ -501,8 +504,8 @@ const t = b.dataset.themeSet;
 try { t === "system" ? localStorage.removeItem("site-theme") : localStorage.setItem("site-theme", t); } catch (e) {}
 applyTheme(t);
 }));
-})(S);
-(function menu() {
+},
+function menu() {
 const menuBtn = document.querySelector(".nav__menu-btn"), panel = document.getElementById("nav-panel");
 if (menuBtn && panel) {
 const set = (open) => { menuBtn.setAttribute("aria-expanded", String(open)); panel.hidden = !open; };
@@ -510,7 +513,13 @@ menuBtn.addEventListener("click", () => set(menuBtn.getAttribute("aria-expanded"
 document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
 panel.addEventListener("click", (e) => e.target.closest("a") && set(false));
 }
-})(S);
+},
+function toTop() {
+const b = document.querySelector("[data-to-top]"), sync = () => { b.hidden = scrollY < innerHeight * 1.5; };
+addEventListener("scroll", sync, { passive: true });
+sync();
+b.addEventListener("click", () => { scrollTo({ top: 0 }); });
+}].forEach((part) => { try { part(S); } catch (e) { setTimeout(() => { throw e; }); } });
 });
 </script>
 </head>
@@ -542,6 +551,7 @@ panel.addEventListener("click", (e) => e.target.closest("a") && set(false));
 <div><h2 class="footer__heading">Контакти</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="tel:+380635685378">+380 63 568 53 78</a></li><li><a class="footer__link" href="mailto:business.website.ua@gmail.com">business.website.ua@gmail.com</a></li><li><a class="footer__link" href="../contact/">Залишити заявку</a></li><li><a class="footer__link" href="../privacy/">Політика конфіденційності</a></li></ul></div></div>
 <div class="footer__legal"><p>© 2026 Business Website. Усі права захищено.</p><div class="theme-switcher" role="group" aria-label="Тема оформлення"><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Світла</button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Темна</button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true">Авто</button></div></div>
 </div><div class="footer__wordmark" aria-hidden="true" style="--wordmark-length: 16">Business Website</div></footer>
+<button class="to-top" type="button" data-to-top aria-label="Нагору" title="Нагору" hidden><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 
 </body>
 </html>

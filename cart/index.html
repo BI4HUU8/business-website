@@ -238,6 +238,17 @@ h2 { text-align: center; }
 .cart__form .cart__consent input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--color-brand, currentColor); }
 .cart__consent a { text-decoration: underline; }
 .cart__form textarea { width: 100%; min-height: 88px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; resize: vertical; }
+.to-top { position: fixed; z-index: 39; inset-inline-end: 16px; inset-block-end: calc(16px + var(--dock, 0px) + var(--bar, 0px)); display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 999px; background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-border-strong); font-size: 20px; cursor: pointer; }
+.to-top[hidden] { display: none; }
+.to-top:hover { background: var(--color-sunken); }
+.freebar { display: grid; gap: 6px; font-size: var(--fs-sm, 14px); }
+.freebar[hidden] { display: none; }
+.freebar p { margin: 0; }
+.freebar progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--color-sunken); }
+.freebar progress::-webkit-progress-bar { background: var(--color-sunken); }
+.freebar progress::-webkit-progress-value { background: var(--color-success, #22c55e); }
+.freebar progress::-moz-progress-bar { background: var(--color-success, #22c55e); }
+.shop-cart .freebar { max-width: 560px; margin: 16px 0 0 auto; }
 }
 :root {
   --color-bg: light-dark(#f2f5fe, #090b10);
@@ -313,7 +324,7 @@ h2 { text-align: center; }
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 const S = { $$: (s, r = document) => [...r.querySelectorAll(s)], root: document.documentElement };
-(function theme({ $$, root }) {
+[function theme({ $$, root }) {
 const applyTheme = (t) => {
 root.classList.remove("light", "dark");
 if (t === "light" || t === "dark") root.classList.add(t);
@@ -327,8 +338,8 @@ const t = b.dataset.themeSet;
 try { t === "system" ? localStorage.removeItem("site-theme") : localStorage.setItem("site-theme", t); } catch (e) {}
 applyTheme(t);
 }));
-})(S);
-(function menu() {
+},
+function menu() {
 const menuBtn = document.querySelector(".nav__menu-btn"), panel = document.getElementById("nav-panel");
 if (menuBtn && panel) {
 const set = (open) => { menuBtn.setAttribute("aria-expanded", String(open)); panel.hidden = !open; };
@@ -336,8 +347,8 @@ menuBtn.addEventListener("click", () => set(menuBtn.getAttribute("aria-expanded"
 document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
 panel.addEventListener("click", (e) => e.target.closest("a") && set(false));
 }
-})(S);
-(function cartState(S) {
+},
+function cartState(S) {
 const { $$ } = S;
 const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
 S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
@@ -351,18 +362,15 @@ $$("[data-cart-count]").forEach((el) => { el.textContent = n; el.hidden = !n; })
 S.render?.();
 };
 S.update();
-})(S);
-(function cartPage(S) {
-const { $$, money, load, save } = S;
-const cart = document.querySelector("[data-cart]");
-function renderCart() {
-const c = load(), L = cart.dataset;
-cart.querySelector("[data-cart-empty]").hidden = c.length > 0 || !cart.querySelector("[data-cart-done]").hidden;
-cart.querySelector("[data-cart-full]").hidden = !c.length;
-cart.querySelector("[data-cart-lines]").replaceChildren(...c.map((x, i) => {
+addEventListener("storage", (e) => { if (!e.key || e.key === "site-cart") S.update(); });
+addEventListener("pageshow", (e) => { if (e.persisted) S.update(); });
+},
+function cartLines(S) {
+S.lines = (box, each, remove) => box.replaceChildren(...S.load().map((x, i) => {
 const row = document.createElement("div");
 row.className = "cart__line";
 row.dataset.i = i;
+row.item = x;
 row.innerHTML = '<div class="cart__item"><div><a class="cart__title"></a><div class="cart__unit-price"></div></div></div><div class="cart__qty"><button type="button" data-q="-1" aria-label="Менше">−</button><span class="cart__count"></span><button type="button" data-q="1" aria-label="Більше">+</button></div><b class="cart__line-total"></b><button type="button" class="cart__remove"></button>';
 const a = row.querySelector("a");
 a.textContent = x.title;
@@ -375,29 +383,61 @@ pic.addEventListener("error", () => pic.remove()); // фото вже немає
 pic.src = x.img;
 row.querySelector(".cart__item").prepend(pic);
 }
-row.querySelector(".cart__unit-price").textContent = money(x.price, x.currency) + " " + (L.each || "");
+row.querySelector(".cart__unit-price").textContent = S.money(x.price, x.currency) + " " + each;
 row.querySelector(".cart__count").textContent = x.qty;
 row.querySelector('[data-q="-1"]').disabled = x.qty <= 1;
 row.querySelector('[data-q="1"]').disabled = x.qty >= S.max;
-row.querySelector(".cart__line-total").textContent = money(x.price * x.qty, x.currency);
-row.querySelector(".cart__remove").textContent = L.remove || "×";
+row.querySelector(".cart__line-total").textContent = S.money(x.price * x.qty, x.currency);
+row.querySelector(".cart__remove").textContent = remove || "×";
 return row;
 }));
+S.sum = () => {
 const sum = {};
-c.forEach((x) => (sum[x.currency] = (sum[x.currency] || 0) + x.price * x.qty));
-cart.querySelector("[data-cart-total]").textContent = Object.entries(sum).map(([cur, v]) => money(v, cur)).join(" + ");
+S.load().forEach((x) => (sum[x.currency] = (sum[x.currency] || 0) + x.price * x.qty));
+return Object.entries(sum).map(([cur, v]) => S.money(v, cur)).join(" + ");
+};
+S.steps = (box) => box.addEventListener("click", (e) => {
+const row = e.target.closest(".cart__line");
+if (!row) return;
+const c = S.load(), i = c.findIndex((x) => S.same(x, row.item)), x = c[i];
+if (!x) return S.update();
+const qb = e.target.closest("[data-q]");
+if (qb) {
+x.qty = Math.max(1, Math.min(S.max, x.qty + +qb.dataset.q));
+S.save(c);
+box.querySelector('[data-i="' + i + '"] [data-q="' + qb.dataset.q + '"]')?.focus(); // рядки намальовано наново
+}
+else if (e.target.closest(".cart__remove")) { c.splice(i, 1); S.save(c); }
+});
+const L = document.querySelector("[data-shop-layer]")?.dataset || {}, from = +L.free || 0;
+S.freeLeft = () => {
+const uah = S.load().map((x) => (x.currency === "UAH" ? x.price : x.currency === "USD" && +L.usdRate ? Math.round(x.price * L.usdRate) : NaN) * x.qty), sum = uah.reduce((a, b) => a + b, 0);
+return from && uah.length && !Number.isNaN(sum) ? Math.max(0, from - sum) : null;
+};
+S.freeFrom = from;
+S.freeBar = (box) => {
+const left = S.freeLeft();
+if (!box) return;
+box.hidden = left == null;
+if (left == null) return;
+box.querySelector("p").textContent = left ? "До безкоштовної доставки ще {price}".replace("{price}", () => S.money(left, "UAH")) : "Доставка безкоштовна";
+box.querySelector("progress").value = Math.round(((from - left) / from) * 100);
+};
+},
+function cartPage(S) {
+const { $$, load, save } = S;
+const cart = document.querySelector("[data-cart]");
+function renderCart() {
+const c = load(), L = cart.dataset;
+cart.querySelector("[data-cart-empty]").hidden = c.length > 0 || !cart.querySelector("[data-cart-done]").hidden;
+cart.querySelector("[data-cart-full]").hidden = !c.length;
+S.lines(cart.querySelector("[data-cart-lines]"), L.each || "", L.remove);
+cart.querySelector("[data-cart-total]").textContent = S.sum();
+S.freeBar(cart.querySelector("[data-freebar]"));
 }
 S.render = renderCart;
 renderCart();
-cart.addEventListener("click", (e) => {
-const row = e.target.closest(".cart__line");
-if (!row) return;
-const c = load(), x = c[+row.dataset.i];
-if (!x) return;
-const qb = e.target.closest("[data-q]");
-if (qb) { x.qty = Math.max(1, Math.min(S.max, x.qty + +qb.dataset.q)); save(c); }
-else if (e.target.closest(".cart__remove")) { c.splice(+row.dataset.i, 1); save(c); }
-});
+S.steps(cart);
 const form = cart.querySelector("[data-cart-form]");
 const dset = form?.querySelector("[data-delivery]");
 const dpick = () => form.querySelector("[name=delivery]:checked");
@@ -572,6 +612,7 @@ Object.assign(d, { region: np.city.region || "", cityRef: np.city.ref });
 if (d.street) d.address = [d.street, d.building && "буд. " + d.building, d.flat && "кв. " + d.flat].filter(Boolean).join(", ");
 if (sep) payload.delivery = d;
 const place = d.branch && (/^\d/.test(d.branch) ? (dr.dataset.branchLabel || "Відділення").replace(/\s*\(.*$/, "") + ": " : "") + d.branch;
+if (S.freeLeft() === 0 && d.type !== "pickup") notes.push("Безкоштовна доставка: " + S.money(S.freeFrom, "UAH")); // обіцяне кошиком має бачити менеджер
 notes.push("Доставка: " + [d.method, d.city, d.region, place, d.address].filter(Boolean).join(", "));
 }
 if (pr) {
@@ -667,6 +708,7 @@ syncWay();
 np.city = null;
 np.ref = {};
 st.textContent = "";
+S.track?.("purchase", c, { transaction_id: String(ref || payload.orderId) });
 save([]); // ховає форму й оновлює поля
 done.focus({ preventScroll: true });
 cart.scrollIntoView();
@@ -677,7 +719,13 @@ btn.disabled = false;
 if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 }
 });
-})(S);
+},
+function toTop() {
+const b = document.querySelector("[data-to-top]"), sync = () => { b.hidden = scrollY < innerHeight * 1.5; };
+addEventListener("scroll", sync, { passive: true });
+sync();
+b.addEventListener("click", () => { scrollTo({ top: 0 }); });
+}].forEach((part) => { try { part(S); } catch (e) { setTimeout(() => { throw e; }); } });
 });
 </script>
 </head>
@@ -697,6 +745,7 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <div data-cart-full hidden>
 <div class="cart__lines" data-cart-lines></div>
 <p class="cart__total"><span>Разом:</span> <b data-cart-total></b></p>
+<div class="freebar" data-freebar hidden><p></p><progress max="100" value="0" aria-hidden="true"></progress></div>
 <p class="cart__pay-note">Онлайн-оплати немає. Після відправки замовлення ми зв&#39;яжемося з вами для підтвердження.</p>
 <form class="cart__form" data-cart-form>
 <h2>Контактні дані</h2>
@@ -721,6 +770,7 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <div><h2 class="footer__heading">Контакти</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="tel:+380635685378">+380 63 568 53 78</a></li><li><a class="footer__link" href="mailto:business.website.ua@gmail.com">business.website.ua@gmail.com</a></li><li><a class="footer__link" href="../contact/">Залишити заявку</a></li><li><a class="footer__link" href="../privacy/">Політика конфіденційності</a></li></ul></div></div>
 <div class="footer__legal"><p>© 2026 Business Website. Усі права захищено.</p><div class="theme-switcher" role="group" aria-label="Тема оформлення"><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Світла</button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Темна</button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true">Авто</button></div></div>
 </div><div class="footer__wordmark" aria-hidden="true" style="--wordmark-length: 16">Business Website</div></footer>
+<button class="to-top" type="button" data-to-top aria-label="Нагору" title="Нагору" hidden><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 
 </body>
 </html>
